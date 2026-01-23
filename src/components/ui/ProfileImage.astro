@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets'
+---
+
+<div class='block gap-3 sm:flex'>
+	<Image
+		src='/profile.webp'
+		alt='profile picture'
+		width='80'
+		height='80'
+		class='h-20 w-20 rounded-full'
+		loading='eager'
+	/>
+	<div class='pt-3 text-neutral-100'>
+		<h1 class='font-kosugi-maru tracking-widest text-3xl font-bold'>RJ Jefferson</h1>
+		<p class='font-sour-gummy text-2xl font-normal text-neutral-400'>Independent Learner</p>
+	</div>
+</div>

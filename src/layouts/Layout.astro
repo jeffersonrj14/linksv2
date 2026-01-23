@@ -1,0 +1,49 @@
+---
+import Footer from '../components/shared/Footer.astro'
+import SizeIndicator from '../components/shared/sizeIndicator.astro'
+import { metaData } from '../lib/config'
+---
+
+<!doctype html>
+<html lang='en'>
+	<head>
+		<meta charset='UTF-8' />
+		<meta name='viewport' content='width=device-width, initial-scale=1.0' />
+		<title>{metaData.title}</title>
+		<meta name='description' content={metaData.description} />
+
+		<!-- Open Graph -->
+		<meta property='og:title' content={metaData.title} />
+		<meta property='og:description' content={metaData.description} />
+		<meta property='og:url' content={metaData.baseUrl} />
+		<meta property='og:site_name' content={metaData.name} />
+		<meta property='og:locale' content='en_US' />
+		<meta property='og:type' content='website' />
+		<meta property='og:image' content={metaData.ogImage} />
+
+		<!-- Twitter -->
+		<meta name='twitter:title' content={metaData.name} />
+		<meta name='twitter:card' content='summary_large_image' />
+
+		<!-- Favicons -->
+		<link rel='icon' type='image/svg+xml' href='/favicon.svg' />
+		<link rel='icon' href='/favicon.ico' />
+		<link rel='icon' type='image/png' sizes='16x16' href='/favicon-16x16.png' />
+		<link rel='icon' type='image/png' sizes='32x32' href='/favicon-32x32.png' />
+
+		<!-- Apple Touch Icon -->
+		<link rel='apple-touch-icon' href='/apple-touch-icon.png' />
+
+		<!-- Android/Chrome -->
+		<link rel='icon' type='image/png' sizes='192x192' href='/android-chrome-192x192.png' />
+		<link rel='icon' type='image/png' sizes='512x512' href='/android-chrome-512x512.png' />
+	</head>
+
+	<body
+		class='min-h-screen bg-linear-to-br from-[#141414] to-[#03262e] to-65% px-4 pb-12 text-zinc-50'
+	>
+		<SizeIndicator />
+		<slot />
+		<Footer />
+	</body>
+</html>

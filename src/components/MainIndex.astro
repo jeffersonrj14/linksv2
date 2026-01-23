@@ -1,0 +1,28 @@
+---
+import { cardSections } from '../lib/constants'
+
+import Card from './ui/Card.astro'
+import ProfileImage from './ui/ProfileImage.astro'
+---
+
+<div class='mx-auto pt-16 max-w-3xl px-4 md:px-0'>
+	<ProfileImage />
+	{
+		cardSections.map((section) => (
+			<div class='mt-6'>
+				{section.heading && (
+					<h2 class='text-lg font-medium text-neutral-700 dark:text-neutral-300'>
+						{section.heading}
+					</h2>
+				)}
+				<ul
+					class={`my-2 ${section.items.length > 1 ? 'grid sm:grid-cols-2 gap-4' : 'flex flex-col gap-4'}`}
+				>
+					{section.items.map((item) => (
+						<Card title={item.title} href={item.href} body={item.body} icon={item.icon} />
+					))}
+				</ul>
+			</div>
+		))
+	}
+</div>

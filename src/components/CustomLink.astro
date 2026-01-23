@@ -1,0 +1,22 @@
+---
+const { href, ...rest } = Astro.props
+
+const isInternalLink = href && href.startsWith('/')
+const isAnchorLink = href && href.startsWith('#')
+---
+
+{
+	isInternalLink ? (
+		<a href={href} {...rest}>
+			<slot />
+		</a>
+	) : isAnchorLink ? (
+		<a href={href} {...rest}>
+			<slot />
+		</a>
+	) : (
+		<a target='_blank' rel='noopener noreferrer nofollow' href={href} {...rest}>
+			<slot />
+		</a>
+	)
+}
